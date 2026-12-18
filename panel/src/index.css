@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "@fontsource-variable/geist";
+@import "@fontsource-variable/bricolage-grotesque";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -70,6 +71,7 @@
 }
 
 @theme inline {
+  --font-display: "Bricolage Grotesque Variable", "Geist Variable", sans-serif;
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
   --radius-sm: calc(var(--radius) - 4px);
@@ -113,5 +115,42 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* Pantallas de acceso (estándar Winkstec): papel con borde rasgado que sale de la ranura. */
+.auth-receipt {
+  --diente: 12px;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(var(--diente) * 2) 100%;
+  filter: drop-shadow(0 24px 30px rgb(60 0 0 / 0.35));
+}
+.auth-task {
+  background: linear-gradient(currentColor, currentColor) 0 55% / 100% 1.5px no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .auth-receipt {
+    animation: auth-print 1.15s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+  }
+  .auth-step {
+    animation: auth-step 0.35s ease-out both;
+  }
+  .auth-task {
+    animation: auth-strike 0.35s ease-out both;
+  }
+}
+@keyframes auth-print {
+  from {
+    transform: translateY(-100%);
+  }
+}
+@keyframes auth-step {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes auth-strike {
+  from {
+    background-size: 0 1.5px;
   }
 }
